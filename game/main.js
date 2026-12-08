@@ -236,6 +236,24 @@ function stepBallPhysics(game, ball, h) {
     ball.saveUsed = false;
   }
 
+  // Stuck-ball rescue: a live ball that has barely moved for 4 seconds
+  // (wedged where the flippers cannot reach it) gets a small pop, so
+  // the game can never soft-lock on a dead ball. Plunger balls and
+  // ramp rides are excluded — only free, live balls count.
+  if (ball.state === 'active') {
+    if (Math.hypot(ball.vx, ball.vy) < 30) {
+      ball.stillTime = (ball.stillTime || 0) + h;
+    } else {
+      ball.stillTime = 0;
+    }
+    if (ball.stillTime > 4) {
+      ball.stillTime = 0;
+      ball.vx = (Math.random() < 0.5 ? -1 : 1) * 140;
+      ball.vy = -320;
+      showMessage(game.scoring, 'STUCK BALL — NUDGED FREE', 2);
+    }
+  }
+
   // Drain.
   if (ball.y > DRAIN_Y) {
     const outcome = drainBall(ball);
