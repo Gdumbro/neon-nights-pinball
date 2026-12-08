@@ -16,6 +16,7 @@ export function createPlungerBall() {
   ball.ramp = null;
   ball.rampDistance = 0;
   ball.touchedSinceLaunch = false;
+  ball.stillTime = 0;
   return ball;
 }
 
@@ -31,6 +32,7 @@ export function createMultiballBall() {
   ball.ramp = null;
   ball.rampDistance = 0;
   ball.touchedSinceLaunch = false;
+  ball.stillTime = 0;
   return ball;
 }
 
