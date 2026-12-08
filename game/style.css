@@ -1,0 +1,190 @@
+/* NEON NIGHTS — Pinball Arcade: page layout and HUD styling.
+   Dark arcade cabinet look: deep violet page, neon pink/cyan accents,
+   a glowing table on the left and the score panel on the right. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #05030f;
+  color: #e2e8f0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.layout {
+  display: flex;
+  width: 1280px;
+  height: 960px;
+  margin: 0 auto;
+  padding: 10px;
+  gap: 16px;
+  user-select: none;
+}
+
+#table {
+  width: 760px;
+  height: 940px;
+  border: 2px solid #22d3ee;
+  border-radius: 12px;
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.35);
+  background: #070312;
+  touch-action: none;
+}
+
+.panel {
+  width: 472px;
+  padding: 18px 20px;
+  background: #0d0620;
+  border: 1px solid #312e81;
+  border-radius: 12px;
+}
+
+.brand {
+  font-size: 34px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #ff2d95;
+  text-shadow: 0 0 18px rgba(255, 45, 149, 0.8);
+}
+
+.brand-sub {
+  font-size: 15px;
+  letter-spacing: 6px;
+  color: #22d3ee;
+  margin-bottom: 18px;
+}
+
+.hud-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #94a3b8;
+  margin-top: 14px;
+}
+
+.hud-score {
+  font-size: 52px;
+  font-weight: bold;
+  color: #ffe66d;
+  text-shadow: 0 0 16px rgba(255, 230, 109, 0.55);
+  line-height: 1.05;
+}
+
+.hud-row {
+  display: flex;
+  gap: 12px;
+}
+
+.hud-box {
+  flex: 1;
+}
+
+.hud-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #e2e8f0;
+}
+
+.hud-value.balls {
+  color: #67e8f9;
+  letter-spacing: 4px;
+}
+
+.hud-value.combo {
+  color: #f472b6;
+}
+
+.hud-value.live {
+  color: #4ade80;
+  text-shadow: 0 0 12px rgba(74, 222, 128, 0.7);
+}
+
+.hud-message {
+  min-height: 26px;
+  margin-top: 10px;
+  font-size: 17px;
+  font-weight: bold;
+  color: #ffe66d;
+}
+
+.hud-neon {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.neon-letter {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: #64748b;
+  background: #1e293b;
+  border: 2px solid #334155;
+  border-radius: 6px;
+}
+
+.neon-letter.lit {
+  color: #1c1917;
+  background: #ffe66d;
+  border-color: #ffffff;
+  box-shadow: 0 0 14px rgba(255, 230, 109, 0.9);
+}
+
+.hud-badge {
+  margin-top: 10px;
+  padding: 8px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #64748b;
+  background: #1e293b;
+  border: 2px solid #334155;
+  border-radius: 6px;
+}
+
+.hud-badge.live {
+  color: #1c1917;
+  background: #fbbf24;
+  border-color: #ffffff;
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.9);
+}
+
+.hud-power {
+  height: 14px;
+  margin-top: 6px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.hud-power.charging {
+  border-color: #4ade80;
+}
+
+#hud-power-fill {
+  height: 100%;
+  width: 0%;
+  background: #4ade80;
+}
+
+.controls {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #cbd5e1;
+}
+
+.controls b {
+  color: #ffffff;
+}
+
+.debug {
+  display: none;
+}
