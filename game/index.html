@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEON NIGHTS — Pinball Arcade</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <canvas id="table" width="760" height="940"></canvas>
+  <aside class="panel">
+    <div class="brand">NEON NIGHTS</div>
+    <div class="brand-sub">PINBALL ARCADE</div>
+
+    <div class="hud-label">SCORE</div>
+    <div id="hud-score" class="hud-score">0</div>
+
+    <div class="hud-row">
+      <div class="hud-box">
+        <div class="hud-label">HIGH SCORE</div>
+        <div id="hud-high" class="hud-value">0</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-label">MULTIPLIER</div>
+        <div id="hud-multiplier" class="hud-value">x1</div>
+      </div>
+    </div>
+
+    <div class="hud-row">
+      <div class="hud-box">
+        <div class="hud-label">BALLS</div>
+        <div id="hud-balls" class="hud-value balls">●●●</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-label">COMBO</div>
+        <div id="hud-combo" class="hud-value combo"></div>
+      </div>
+    </div>
+
+    <div id="hud-message" class="hud-message"></div>
+
+    <div class="hud-label">N-E-O-N TARGETS</div>
+    <div id="hud-neon" class="hud-neon"></div>
+
+    <div id="hud-jackpot" class="hud-badge">JACKPOT</div>
+    <div id="hud-ballsave" class="hud-badge">BALL SAVE</div>
+
+    <div class="hud-label">PLUNGER POWER</div>
+    <div id="hud-power" class="hud-power"><div id="hud-power-fill"></div></div>
+
+    <div class="hud-label">HOW TO PLAY</div>
+    <ul class="controls">
+      <li><b>Space / ↓</b> — hold to charge, release to launch</li>
+      <li><b>Z / ←</b> — left flipper</li>
+      <li><b>/ / →</b> — right flipper</li>
+      <li><b>X</b> — nudge the table</li>
+      <li><b>R</b> — restart &nbsp; <b>P</b> — pause &nbsp; <b>M</b> — mute</li>
+      <li>Mouse: click left / right half for flippers, click the lane to launch</li>
+    </ul>
+
+    <div class="hud-label">THE TABLE</div>
+    <ul class="controls">
+      <li>Light all four <b>N-E-O-N</b> targets → multiplier <b>x2</b> + <b>JACKPOT</b> lit</li>
+      <li>Hit the centre star while <b>JACKPOT</b> is lit → <b>250,000</b> + multiball</li>
+      <li>Light all three rollover stars → <b>25,000</b> bonus</li>
+      <li>Full-power launch through the top-left gate → <b>SKILL SHOT 50,000</b></li>
+      <li>First 5 seconds of each ball: <b>ball save</b> — drain once, get it back</li>
+    </ul>
+  </aside>
+</div>
+<div id="err" class="debug"></div>
+<div id="state" class="debug"></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
