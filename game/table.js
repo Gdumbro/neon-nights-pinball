@@ -51,33 +51,34 @@ export function buildWalls() {
 }
 
 // Slingshot wedges above the flippers: two faces each, the outer face
-// kicks the ball back into play.
+// kicks the ball back into play. There is deliberately NO back face:
+// a closing segment would form a pocket with the return lane below
+// it, and a ball could wedge in there forever (found by playtest:
+// a ball sat at (157, 792) for 200 s farming slingshot points).
 export function buildSlingshots() {
   return [
     {
       side: 'left',
       segments: [
-        { x1: 170, y1: 740, x2: 250, y2: 790, restitution: 0.6 },
-        { x1: 250, y1: 790, x2: 170, y2: 800, restitution: 0.6 },
-        { x1: 170, y1: 800, x2: 170, y2: 740, restitution: 0.6 },
+        { x1: 170, y1: 700, x2: 250, y2: 750, restitution: 0.6 },
+        { x1: 250, y1: 750, x2: 170, y2: 760, restitution: 0.6 },
       ],
       points: [
-        { x: 170, y: 740 },
-        { x: 250, y: 790 },
-        { x: 170, y: 800 },
+        { x: 170, y: 700 },
+        { x: 250, y: 750 },
+        { x: 170, y: 760 },
       ],
     },
     {
       side: 'right',
       segments: [
-        { x1: 590, y1: 740, x2: 510, y2: 790, restitution: 0.6 },
-        { x1: 510, y1: 790, x2: 590, y2: 800, restitution: 0.6 },
-        { x1: 590, y1: 800, x2: 590, y2: 740, restitution: 0.6 },
+        { x1: 590, y1: 700, x2: 510, y2: 750, restitution: 0.6 },
+        { x1: 510, y1: 750, x2: 590, y2: 760, restitution: 0.6 },
       ],
       points: [
-        { x: 590, y: 740 },
-        { x: 510, y: 790 },
-        { x: 590, y: 800 },
+        { x: 590, y: 700 },
+        { x: 510, y: 750 },
+        { x: 590, y: 760 },
       ],
     },
   ];
